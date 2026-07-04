@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FoxBuddy</title>
+    <style>
+      :root {
+        --bg: #fff9f1;
+        --panel: #fff;
+        --ink: #2a1f10;
+        --muted: #6d5a43;
+        --accent: #ea580c;
+      }
+
+      body {
+        margin: 0;
+        min-width: 280px;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top right, #ffe4ba, var(--bg));
+      }
+
+      .card {
+        margin: 12px;
+        border-radius: 14px;
+        background: var(--panel);
+        border: 1px solid #f7d9b5;
+        box-shadow: 0 10px 24px rgba(185, 111, 39, 0.14);
+        padding: 12px;
+      }
+
+      .title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+        margin: 6px 0;
+      }
+
+      .label {
+        color: var(--muted);
+      }
+
+      .value {
+        font-weight: 700;
+      }
+
+      .toggle {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px dashed #f4c99f;
+        font-size: 13px;
+      }
+
+      .hint {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="title">FoxBuddy MVP</div>
+      <div class="row"><span class="label">Current level</span><span class="value" id="level">1</span></div>
+      <div class="row"><span class="label">Current XP</span><span class="value" id="xp">0</span></div>
+      <div class="row"><span class="label">Today's completed steps</span><span class="value" id="steps">0</span></div>
+      <div class="row"><span class="label">XP until next evolution</span><span class="value" id="xpNext">20</span></div>
+
+      <label class="toggle">
+        <input type="checkbox" id="debugMode" />
+        Enable debug mode
+      </label>
+
+      <div class="hint">Rewards are only granted on real progress signals.</div>
+    </div>
+
+    <script src="../shared/config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

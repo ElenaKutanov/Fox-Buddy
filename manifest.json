@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "FoxBuddy MVP",
+  "description": "Motivational fox overlay that grows with real learning progress.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "FoxBuddy",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "shared/config.js",
+        "content/xp-manager.js",
+        "content/overlay.js",
+        "content/mutation-detector.js",
+        "content/progress-detector.js",
+        "content/content-main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
