@@ -16,6 +16,7 @@
         "shared/config.js",
         "content/xp-manager.js",
         "content/overlay.js",
+        "content/celebration.js",
         "content/mutation-detector.js",
         "content/progress-detector.js",
         "content/content-main.js"

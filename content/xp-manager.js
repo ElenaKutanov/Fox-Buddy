@@ -21,7 +21,8 @@
         todayKey: this.getTodayKey(),
         completedStepsToday: 0,
         debugMode: false,
-        lastProgressSource: ""
+        lastProgressSource: "",
+        finalCelebrationPlayed: false
       };
     }
 
@@ -104,6 +105,18 @@
         gainedXp: window.FoxBuddyConfig.STEP_XP,
         state: this.getState()
       };
+    }
+
+    async markFinalCelebrationPlayed() {
+      const state = this.getState();
+      if (state.finalCelebrationPlayed) {
+        return state;
+      }
+
+      state.finalCelebrationPlayed = true;
+      this.state = this.withDerived(state);
+      await this.save();
+      return this.getState();
     }
 
     async save() {

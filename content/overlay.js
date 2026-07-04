@@ -7,7 +7,15 @@
       this.debugPanel = null;
       this.debugEnabled = false;
       this.debugMessages = [];
+      this.celebration = null;
       this.ensureMounted();
+
+      if (window.FoxBuddy && window.FoxBuddy.CelebrationManager) {
+        this.celebration = new window.FoxBuddy.CelebrationManager({
+          overlayRoot: this.root,
+          foxElement: this.foxDisplay
+        });
+      }
     }
 
     ensureMounted() {
@@ -38,6 +46,7 @@
         #foxbuddy-overlay .foxbuddy-shell {
           min-width: 88px;
           text-align: center;
+          position: relative;
         }
         #foxbuddy-overlay .foxbuddy-level {
           background: rgba(16, 24, 40, 0.85);
@@ -59,6 +68,8 @@
           justify-content: center;
           font-size: 38px;
           transition: transform 200ms ease;
+          position: relative;
+          z-index: 3;
         }
         #foxbuddy-overlay .foxbuddy-fox.jump {
           animation: foxbuddy-jump 420ms ease;
@@ -184,6 +195,10 @@
 
       this.foxDisplay.appendChild(emoji);
       this.foxDisplay.appendChild(image);
+
+      if (this.celebration) {
+        this.celebration.updateAnchor(this.root, this.foxDisplay);
+      }
     }
 
     playXpAnimation(amount) {
@@ -204,6 +219,13 @@
       setTimeout(() => xp.remove(), 950);
       setTimeout(() => sparkle.remove(), 750);
       setTimeout(() => this.foxDisplay.classList.remove("jump"), 450);
+    }
+
+    playFinalCelebration() {
+      if (!this.celebration) {
+        return;
+      }
+      this.celebration.playFinalEvolution();
     }
   }
 
